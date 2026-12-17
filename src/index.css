@@ -1,0 +1,1033 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Corporate Tokens (MY IPG Blue Palette) */
+  --lpro-primary: #1D4ED8;
+  --lpro-primary-hover: #1E40AF;
+  --lpro-primary-tint: #EFF6FF;
+
+  --lpro-info: #0284C7;
+  --lpro-info-tint: #E0F2FE;
+
+  --lpro-warning: #B45309;
+  --lpro-warning-chart: #F59E0B;
+  --lpro-warning-tint: #FFFBEB;
+
+  --lpro-success: #047857;
+  --lpro-success-chart: #10B981;
+  --lpro-success-tint: #ECFDF5;
+
+  --lpro-danger: #B91C1C;
+  --lpro-danger-tint: #FEF2F2;
+
+  --lpro-bg: #F4F7FB;
+  --lpro-surface: #FFFFFF;
+  --lpro-border: #E5E9F2;
+
+  --lpro-text-title: #0F172A;
+  --lpro-text-body: #334155;
+  --lpro-text-muted: #64748B;
+
+  /* Tahap Alarm Tokens */
+  --lpro-alarm-info: #0284C7;
+  --lpro-alarm-info-tint: #E0F2FE;
+  --lpro-alarm-waspada: #B45309;
+  --lpro-alarm-waspada-tint: #FFFBEB;
+  --lpro-alarm-siaga: #C2410C;
+  --lpro-alarm-siaga-tint: #FFF7ED;
+  --lpro-alarm-kritis: #B91C1C;
+  --lpro-alarm-kritis-tint: #FEF2F2;
+  --lpro-alarm-darurat: #7F1D1D;
+  --lpro-alarm-darurat-tint: #FEE2E2;
+  --lpro-alarm-kedaluwarsa: #1E293B;
+  --lpro-alarm-kedaluwarsa-tint: #F1F5F9;
+
+  /* Status Dokumen Tokens */
+  --lpro-doc-aktif: var(--lpro-success);
+  --lpro-doc-aktif-tint: var(--lpro-success-tint);
+  --lpro-doc-akan-berakhir: var(--lpro-warning);
+  --lpro-doc-akan-berakhir-tint: var(--lpro-warning-tint);
+  --lpro-doc-perpanjangan: var(--lpro-primary);
+  --lpro-doc-perpanjangan-tint: var(--lpro-primary-tint);
+  --lpro-doc-kedaluwarsa: var(--lpro-danger);
+  --lpro-doc-kedaluwarsa-tint: var(--lpro-danger-tint);
+  --lpro-doc-tidak-berlaku: var(--lpro-text-muted);
+  --lpro-doc-tidak-berlaku-tint: #F1F5F9;
+
+  /* Recharts Series Palette (MY IPG Blue Corporate) */
+  --lpro-chart-1: #1D4ED8;
+  --lpro-chart-2: #0284C7;
+  --lpro-chart-3: #F59E0B;
+  --lpro-chart-4: #10B981;
+  --lpro-chart-5: #2563EB;
+  --lpro-chart-6: #B91C1C;
+
+  /* Elevation & Radius */
+  --lpro-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.05);
+  --lpro-radius-card: 12px;
+
+  /* Centralized Z-Index Scale: content < sticky header < sidebar < dropdown < modal/drawer */
+  --z-content: 1;
+  --z-header: 20;
+  --z-sidebar: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+
+  /* Dynamic Sidebar Width Variable */
+  --sidebar-w: 260px;
+}
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-lpro-primary: var(--lpro-primary);
+  --color-lpro-primary-hover: var(--lpro-primary-hover);
+  --color-lpro-primary-tint: var(--lpro-primary-tint);
+
+  --color-lpro-info: var(--lpro-info);
+  --color-lpro-info-tint: var(--lpro-info-tint);
+
+  --color-lpro-warning: var(--lpro-warning);
+  --color-lpro-warning-chart: var(--lpro-warning-chart);
+  --color-lpro-warning-tint: var(--lpro-warning-tint);
+
+  --color-lpro-success: var(--lpro-success);
+  --color-lpro-success-chart: var(--lpro-success-chart);
+  --color-lpro-success-tint: var(--lpro-success-tint);
+
+  --color-lpro-danger: var(--lpro-danger);
+  --color-lpro-danger-tint: var(--lpro-danger-tint);
+
+  --color-lpro-bg: var(--lpro-bg);
+  --color-lpro-surface: var(--lpro-surface);
+  --color-lpro-border: var(--lpro-border);
+
+  --color-lpro-title: var(--lpro-text-title);
+  --color-lpro-body: var(--lpro-text-body);
+  --color-lpro-muted: var(--lpro-text-muted);
+
+  --color-lpro-alarm-info: var(--lpro-alarm-info);
+  --color-lpro-alarm-info-tint: var(--lpro-alarm-info-tint);
+  --color-lpro-alarm-waspada: var(--lpro-alarm-waspada);
+  --color-lpro-alarm-waspada-tint: var(--lpro-alarm-waspada-tint);
+  --color-lpro-alarm-siaga: var(--lpro-alarm-siaga);
+  --color-lpro-alarm-siaga-tint: var(--lpro-alarm-siaga-tint);
+  --color-lpro-alarm-kritis: var(--lpro-alarm-kritis);
+  --color-lpro-alarm-kritis-tint: var(--lpro-alarm-kritis-tint);
+  --color-lpro-alarm-darurat: var(--lpro-alarm-darurat);
+  --color-lpro-alarm-darurat-tint: var(--lpro-alarm-darurat-tint);
+  --color-lpro-alarm-kedaluwarsa: var(--lpro-alarm-kedaluwarsa);
+  --color-lpro-alarm-kedaluwarsa-tint: var(--lpro-alarm-kedaluwarsa-tint);
+
+  --shadow-lpro-card: var(--lpro-shadow-card);
+  --radius-lpro-card: var(--lpro-radius-card);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: 5.25rem;
+  }
+
+  body {
+    background-color: var(--lpro-bg);
+    color: var(--lpro-text-body);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ==========================================================================
+   APP SHELL CSS GRID (SIDEBAR + CONTENT WITHOUT OVERLAP)
+   ========================================================================== */
+.imove-app-shell {
+  --sidebar-w: 260px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  width: 100%;
+}
+
+.imove-app-shell.sidebar-collapsed {
+  --sidebar-w: 72px;
+}
+
+@media (min-width: 768px) {
+  .imove-app-shell {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+}
+
+.lpro-app-shell {
+  --sidebar-w: 256px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .lpro-app-shell {
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  }
+}
+
+.app-content-column {
+  min-width: 0;
+  width: 100%;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.app-main-area {
+  flex: 1 0 auto;
+  min-width: 0;
+  width: 100%;
+  overflow-x: visible;
+  padding: 1.25rem 1rem 3rem 1rem;
+}
+
+/* Thin internal scrollbar for sidebar menu navigation */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.55);
+}
+
+@media (min-width: 640px) {
+  .app-main-area {
+    padding: 1.5rem 1.5rem 3rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-main-area {
+    padding: 1.5rem 1.75rem 3.25rem 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   PAGE TITLE, KPI & CHART GRIDS (1100px BREAKPOINT & AUTO-FIT KPI)
+   ========================================================================== */
+.imove-title-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.875rem;
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .imove-title-grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+.imove-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.imove-chart-donut-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .imove-chart-donut-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.imove-two-col-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .imove-two-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   IPHONE / IOS LIQUID GLASS TRANSLUCENT BUBBLE MENU & PROPORTIONAL UI/UX
+   Aturan Proporsional:
+   1. Nested Radius Math: r_inner (16px) = r_outer (26px) - padding (10px)
+   2. Equal-Height Proportional Grid: Semua bubble menu memiliki tinggi,
+      padding, ukuran ikon (32px), dan lencana angka (tabular-nums) proporsional.
+   3. iPhone Frosted Glass Material: backdrop-filter blur + saturasi + kilau
+      tepi kaca dalam (specular inner highlight).
+   ========================================================================== */
+:root {
+  --ios-glass-blur: 20px;
+  --ios-glass-saturate: 190%;
+  --ios-outer-radius: 26px;
+  --ios-dock-padding: 10px;
+  --ios-inner-radius: 16px; /* r_inner = 26px - 10px */
+  --ios-bubble-min-h: 54px;
+}
+
+body {
+  background-image:
+    radial-gradient(at 12% 8%, rgba(56, 189, 248, 0.12) 0px, transparent 48%),
+    radial-gradient(at 88% 14%, rgba(37, 99, 235, 0.11) 0px, transparent 52%),
+    radial-gradient(at 50% 92%, rgba(14, 165, 233, 0.09) 0px, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Wadah Luar Dock Menu Fitur (Outer Glass Container) */
+.ios-glass-dock {
+  border-radius: var(--ios-outer-radius);
+  padding: var(--ios-dock-padding);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 245, 249, 0.56) 100%
+  );
+  backdrop-filter: blur(var(--ios-glass-blur)) saturate(var(--ios-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--ios-glass-blur)) saturate(var(--ios-glass-saturate));
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 32px -8px rgba(15, 23, 42, 0.07),
+    0 2px 6px rgba(29, 78, 216, 0.04),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Grid Proporsional Otomatis untuk Bubble Menu Fitur (Anti-Timbul Celah/Berantakan) */
+.ios-proportional-bubble-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 0.625rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+.ios-proportional-bubble-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.625rem;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Item Bubble Menu Fitur — Transparan iPhone (Kondisi Normal / Inactive) */
+.ios-bubble-item {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ios-bubble-min-h);
+  border-radius: var(--ios-inner-radius);
+  padding: 0.625rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.76) 0%,
+    rgba(248, 250, 252, 0.58) 100%
+  );
+  backdrop-filter: blur(16px) saturate(185%);
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  color: #1E3A8A;
+  box-shadow:
+    0 4px 14px -3px rgba(15, 23, 42, 0.05),
+    0 1px 2px rgba(29, 78, 216, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+.ios-bubble-item:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(239, 246, 255, 0.78) 100%
+  );
+  border-color: rgba(147, 197, 253, 0.9);
+  box-shadow:
+    0 10px 22px -6px rgba(29, 78, 216, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 1);
+}
+
+/* Item Bubble Menu Fitur — Transparan iPhone Aktif (Luminous iOS Cobalt Glass) */
+.ios-bubble-item-active {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--ios-bubble-min-h);
+  border-radius: var(--ios-inner-radius);
+  padding: 0.625rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 64, 175, 0.88) 0%,
+    rgba(29, 78, 216, 0.84) 52%,
+    rgba(2, 132, 199, 0.86) 100%
+  );
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  box-shadow:
+    0 10px 26px -6px rgba(29, 78, 216, 0.42),
+    0 2px 6px rgba(2, 132, 199, 0.22),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.48);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+
+/* Ikon Squircle Proporsional di Dalam Bubble Menu (32x32px, radius 10px) */
+.ios-bubble-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(239, 246, 255, 0.85);
+  border: 1px solid rgba(191, 219, 254, 0.75);
+  color: #1D4ED8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.ios-bubble-item-active .ios-bubble-icon {
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Lencana Angka (Counter Pill) Proporsional di Dalam Bubble Menu */
+.ios-bubble-badge {
+  min-width: 26px;
+  height: 22px;
+  padding: 0 0.5rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(29, 78, 216, 0.11);
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  color: #1E3A8A;
+}
+
+.ios-bubble-item-active .ios-bubble-badge {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 255, 255, 1);
+  color: #1D4ED8;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+}
+
+/* ==========================================================================
+   GLOBAL AESTHETIC BUBBLE, PILL & CARD LAYOUT PROPORTIONALITY SYSTEM
+   1. Mencegah flex/grid child mendorong elemen kanan (mis. "40% Selesai") keluar batas kartu
+   2. Memastikan semua status pill / bubble & metrik kanan selalu 1 baris utuh (nowrap)
+   3. Menyejajarkan angka pada kotak statistik 3-kolom/4-kolom di garis dasar (baseline) yang sama
+   ========================================================================== */
+.flex > div,
+.grid > div {
+  min-width: 0;
+}
+
+.justify-between > span.tabular-nums,
+.justify-between > span.rounded-md,
+.justify-between > span.rounded-lg,
+.justify-between > span.rounded-xl {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+.grid.text-center > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+span.rounded-full,
+.ios-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.325rem;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  line-height: 1.2 !important;
+  font-family: var(--font-sans);
+  font-weight: 700 !important;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  box-shadow:
+    0 2px 6px -1px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.72);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Pill padat beraksen biru iPhone (mis. TER-FREEZE OTOMATIS / LIVE / AKTIF) */
+.ios-status-pill-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.675rem;
+  border-radius: 9999px;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  line-height: 1.2 !important;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.94) 0%, rgba(37, 99, 235, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 4px 12px -2px rgba(29, 78, 216, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Kartu Time Lock bergaya Kaca Transparan iPhone */
+.ios-timelock-card {
+  border-radius: 18px;
+  padding: 0.875rem 1rem;
+  background: linear-gradient(
+    145deg,
+    rgba(239, 246, 255, 0.86) 0%,
+    rgba(224, 242, 254, 0.72) 100%
+  );
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  border: 1px solid rgba(147, 197, 253, 0.78);
+  box-shadow:
+    0 8px 22px -6px rgba(29, 78, 216, 0.1),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+}
+
+.ios-timelock-tile {
+  border-radius: 12px;
+  padding: 0.5rem 0.675rem;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(191, 219, 254, 0.85);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Panel, Kartu, Header & Sidebar Global bergaya Kaca Transparan iPhone */
+.ios-glass-card {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.70) 100%
+  );
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 12px 32px -8px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.94);
+}
+
+.ios-glass-header {
+  background: rgba(255, 255, 255, 0.76) !important;
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow:
+    0 4px 20px -4px rgba(15, 23, 42, 0.04),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.ios-glass-sidebar {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(248, 250, 252, 0.76) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border-right: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.bubble-grid-stable {
+  display: grid;
+  align-items: stretch;
+}
+
+.bubble-item-stable {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Corporate L-PRO Theme System (Upgraded with iOS Translucent Glass Depth) */
+.lpro-theme {
+  background-color: var(--lpro-bg);
+  color: var(--lpro-text-body);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.lpro-theme h1,
+.lpro-theme h2,
+.lpro-theme h3,
+.lpro-theme h4,
+.lpro-theme .lpro-heading,
+.lpro-theme .lpro-kpi-value {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--lpro-text-title);
+}
+
+.lpro-theme table,
+.lpro-theme table th,
+.lpro-theme table td {
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.lpro-theme input,
+.lpro-theme select,
+.lpro-theme textarea {
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+.lpro-theme button:focus-visible,
+.lpro-theme a:focus-visible,
+.lpro-theme input:focus-visible,
+.lpro-theme select:focus-visible,
+.lpro-theme textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--lpro-surface), 0 0 0 4px var(--lpro-primary);
+}
+
+.lpro-card {
+  box-sizing: border-box;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.05),
+    0 1px 3px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+}
+
+.lpro-kpi-card {
+  box-sizing: border-box;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 24px -6px rgba(15, 23, 42, 0.05),
+    0 1px 3px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  position: relative;
+  overflow: hidden;
+}
+
+.lpro-btn-primary {
+  box-sizing: border-box;
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.92), rgba(37, 99, 235, 0.88));
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 6px 16px -4px rgba(29, 78, 216, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+.lpro-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, rgba(30, 64, 175, 0.96), rgba(29, 78, 216, 0.92));
+}
+
+.lpro-btn-secondary {
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  color: var(--lpro-text-body);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.lpro-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--lpro-text-title);
+}
+
+.lpro-btn-danger {
+  box-sizing: border-box;
+  background-color: var(--lpro-danger-tint);
+  color: var(--lpro-danger);
+  border: 1px solid color-mix(in srgb, var(--lpro-danger) 25%, transparent);
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+.lpro-btn-danger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--lpro-danger) 16%, var(--lpro-surface));
+}
+
+.lpro-theme .bg-white.rounded-xl,
+.lpro-theme .bg-white.rounded-2xl,
+.bg-white.rounded-2xl,
+.bg-white.rounded-3xl {
+  box-sizing: border-box;
+  min-width: 0;
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    0 8px 26px -6px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ==========================================================================
+   FULLSCREEN & FOCUS PRESENTATION MODE (ANTI-CLIPPING & MULTI-RATIO ADAPTIVE)
+   ========================================================================== */
+html:fullscreen,
+html:-webkit-full-screen,
+body:fullscreen,
+body:-webkit-full-screen {
+  width: 100% !important;
+  min-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background-color: #F4F7FB;
+}
+
+:root {
+  --app-zoom: 1;
+  --app-viewport-h: 100dvh;
+}
+
+/* Pastikan seluruh shell utama menggunakan tinggi viewport dinamis yang mengikuti rasio layar */
+.imove-app-shell,
+.lpro-app-shell,
+div.h-screen.max-h-screen.overflow-hidden.flex {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--app-viewport-h, 100dvh) !important;
+  max-height: var(--app-viewport-h, 100dvh) !important;
+}
+
+.app-content-column,
+div.flex-1.flex.flex-col.min-w-0.h-screen {
+  height: var(--app-viewport-h, 100dvh) !important;
+  max-height: var(--app-viewport-h, 100dvh) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Jika L-PRO dirender di dalam main area I-MOVE, cegah pemotongan tinggi ganda */
+.app-main-area .lpro-app-shell {
+  height: auto !important;
+  max-height: none !important;
+  min-height: calc(var(--app-viewport-h, 100dvh) - 5rem);
+  overflow: visible !important;
+}
+
+/* Mode 1: Sembunyikan Header Atas Workspace (Tanpa Memotong Elemen Internal) */
+body.prototype-hide-top-header .app-content-column > header,
+body.prototype-hide-top-header div.flex-1.flex.flex-col > header {
+  display: none !important;
+}
+
+/* Mode 2: Mode Fokus 100% (Kanvas Penuh Responsif di Semua Rasio Layar) */
+body.prototype-canvas-only .app-content-column > header,
+body.prototype-canvas-only div.flex-1.flex.flex-col > header,
+body.prototype-canvas-only .imove-app-shell > aside,
+body.prototype-canvas-only .lpro-app-shell > aside,
+body.prototype-canvas-only div.h-screen.flex > aside {
+  display: none !important;
+}
+
+body.prototype-canvas-only .imove-app-shell,
+body.prototype-canvas-only .lpro-app-shell {
+  --sidebar-w: 0px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.prototype-canvas-only .app-content-column,
+body.prototype-canvas-only div.flex-1.flex.flex-col.min-w-0 {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--app-viewport-h, 100dvh) !important;
+  max-height: var(--app-viewport-h, 100dvh) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Ruang aman di bagian bawah agar tombol mengambang tidak menutupi konten */
+body.prototype-hide-top-header main,
+body.prototype-canvas-only main,
+body.prototype-hide-top-header .app-main-area,
+body.prototype-canvas-only .app-main-area {
+  padding-bottom: 5.5rem !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* ==========================================================================
+   A4 PRINT MEDIA QUERIES (PETTY CASH REPORT TABLES & CORPORATE PRINT SHEET)
+   - Fits Table 1 (7 columns) and Table 2 (13 approval columns) onto A4 paper
+   - Hides sidebar, topbar, navigation, toolbars, modals, and toast banners
+   - Preserves corporate header colors, status badges, and 3-column wet signature grid
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 10mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0F172A !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Sembunyikan seluruh elemen navigasi, sidebar, topbar, filter toolbar, dan overlay non-cetak */
+  .no-print,
+  .print-hidden,
+  .petty-cash-sidebar,
+  .petty-cash-topbar,
+  .petty-cash-toolbar,
+  .imove-app-shell > aside,
+  .lpro-app-shell > aside,
+  .app-content-column > header,
+  aside,
+  nav,
+  button.print\:hidden,
+  header.print\:hidden {
+    display: none !important;
+  }
+
+  /* Buka kunci tinggi 100vh dan overflow hidden pada container utama agar multi-halaman A4 tidak terpotong */
+  .imove-app-shell,
+  .lpro-app-shell,
+  .app-content-column,
+  .app-main-area,
+  .petty-cash-shell,
+  .petty-cash-content,
+  .petty-cash-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Lembar Laporan A4 (Kop Surat + Tabel 1 + Tabel 2 + Lembar Pengesahan ①②③) */
+  .petty-cash-a4-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Hilangkan scrollbar horizontal pada pembungkus tabel saat dicetak ke A4 */
+  .petty-cash-table-wrap,
+  .petty-cash-a4-sheet .overflow-x-auto {
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Tabel Laporan Kas Harian (Tabel 1) & Detail Persetujuan (Tabel 2) agar pas di lebar kertas A4 */
+  .petty-cash-report-table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    font-size: 8.5pt !important;
+    line-height: 1.25 !important;
+    page-break-inside: auto;
+  }
+
+  .petty-cash-report-table thead {
+    display: table-header-group;
+  }
+
+  .petty-cash-report-table tfoot {
+    display: table-footer-group;
+  }
+
+  .petty-cash-report-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .petty-cash-report-table th,
+  .petty-cash-report-table td {
+    padding: 4px 5px !important;
+    border: 1px solid #94A3B8 !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+  }
+
+  /* Khusus Tabel 2 (13 Kolom Persetujuan): ukuran font & padding ekstra ringkas agar muat 1 lebar A4 */
+  .petty-cash-report-table-compact {
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .petty-cash-report-table-compact th,
+  .petty-cash-report-table-compact td {
+    padding: 3px 3.5px !important;
+  }
+
+  .petty-cash-report-table-compact span.rounded-full,
+  .petty-cash-report-table span.rounded-full {
+    font-size: 7pt !important;
+    padding: 1px 5px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Blok Tanda Tangan Basah ① Diajukan, ② Diperiksa, ③ Disahkan tetap 3 kolom sejajar di A4 */
+  .petty-cash-signature-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-top: 12px !important;
+    padding-top: 10px !important;
+  }
+
+  .petty-cash-signature-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+}

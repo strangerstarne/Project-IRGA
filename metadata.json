@@ -1,0 +1,6 @@
+{
+  "name": "iRGA Vehicle Management & Monitoring Service",
+  "description": "Sistem pemesanan, penugasan, dan monitoring kendaraan operasional kantor PT Indoprima Gemilang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
